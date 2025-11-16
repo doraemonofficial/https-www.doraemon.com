@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sewa WhatsApp - Dapatkan Hingga Ratusan Juta</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #25D366;
+            --secondary: #128C7E;
+            --dark: #075E54;
+            --light: #dcf8c6;
+            --accent: #ff6b6b;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .marquee-container {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 0;
+            overflow: hidden;
+            position: relative;
+            font-weight: bold;
+            font-size: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .marquee {
+            white-space: nowrap;
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 20s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+
+        header {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 0;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        header p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #555;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: bold;
+            background: linear-gradient(transparent 60%, var(--light) 60%);
+            padding: 0 5px;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 22px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            text-decoration: none;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        .cta-button:active {
+            transform: translateY(2px);
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin: 40px 0;
+            gap: 20px;
+        }
+
+        .feature {
+            flex: 0 0 48%;
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+
+        .feature:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .feature h2 {
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature h2 i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .feature p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .feature ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .feature li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .feature li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--dark);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.2);
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: all 0.3s;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .benefits {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .benefits h2 {
+            color: var(--dark);
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+        }
+
+        .benefit-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .benefit-item {
+            flex: 0 0 30%;
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .benefit-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .benefit-item i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .benefit-item h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+            font-size: 1.5rem;
+        }
+
+        .benefit-item p {
+            color: #666;
+        }
+
+        .stats {
+            background: linear-gradient(135deg, var(--dark), var(--secondary));
+            color: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stats h2 {
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+        }
+
+        .stats-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+
+        .stat-item {
+            flex: 0 0 22%;
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+        }
+
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 60px;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .footer-section {
+            flex: 0 0 30%;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .footer-section p {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .footer-section a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transform: translateX(150%);
+            transition: transform 0.5s ease;
+            display: flex;
+            align-items: center;
+            max-width: 400px;
+        }
+
+        .notification i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+        }
+
+        .modal h2 {
+            color: var(--dark);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 2s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .telegram-direct {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: var(--light);
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .telegram-direct a {
+            color: var(--dark);
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .telegram-direct a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .feature {
+                flex: 0 0 100%;
+            }
+            
+            .benefit-item {
+                flex: 0 0 100%;
+            }
+            
+            .stat-item {
+                flex: 0 0 100%;
+                margin-bottom: 20px;
+            }
+            
+            .footer-section {
+                flex: 0 0 100%;
+            }
+            
+            header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .benefits h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Marquee Berjalan -->
+    <div class="marquee-container">
+        <div class="marquee">🚀 Ayo Sewakan WhatsApp Kamu, dan Dapatkan Hingga Ratusan Juta! 🚀</div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>Sewa WhatsApp</h1>
+            <p>Dapatkan penghasilan tambahan dengan menyewakan WhatsApp Anda. Bergabunglah dengan ribuan pengguna yang telah menghasilkan hingga <span class="highlight">ratusan juta rupiah!</span></p>
+            
+            <div class="cta-section">
+                <a href="#" class="cta-button" id="openForm">
+                    <i class="fab fa-whatsapp"></i> Sewa Sekarang
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <div class="container">
+        <!-- Fitur WhatsApp Tambahan -->
+        <div class="features">
+            <div class="feature">
+                <h2><i class="fas fa-star"></i> Keuntungan Menyewa</h2>
+                <p>Dengan menyewakan WhatsApp Anda, Anda bisa mendapatkan berbagai manfaat menarik:</p>
+                <ul>
+                    <li>Penghasilan tambahan setiap bulan</li>
+                    <li>Tidak perlu melakukan aktivitas apapun</li>
+                    <li>WhatsApp tetap aman dan terjamin</li>
+                    <li>Bisa digunakan bersamaan dengan aktivitas normal</li>
+                    <li>Dapat bonus untuk penyewaan jangka panjang</li>
+                </ul>
+            </div>
+
+            <div class="feature">
+                <h2><i class="fas fa-shield-alt"></i> Keamanan Terjamin</h2>
+                <p>Kami menjamin keamanan data dan privasi Anda selama proses sewa:</p>
+                <ul>
+                    <li>Data pribadi dienkripsi dan dilindungi</li>
+                    <li>Tidak ada akses ke percakapan pribadi</li>
+                    <li>Sistem keamanan berlapis</li>
+                    <li>Bisa berhenti sewaktu-waktu</li>
+                    <li>Dukungan customer service 24/7</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Manfaat -->
+        <div class="benefits">
+            <h2>Mengapa Memilih Kami?</h2>
+            <div class="benefit-list">
+                <div class="benefit-item">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h3>Penghasilan Besar</h3>
+                    <p>Dapatkan hingga Rp 500.000 per bulan dari setiap WhatsApp yang disewa.</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-users"></i>
+                    <h3>Komunitas Besar</h3>
+                    <p>Sudah lebih dari 10.000 pengguna bergabung dan menghasilkan uang.</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-clock"></i>
+                    <h3>Proses Cepat</h3>
+                    <p>Hanya butuh 5 menit untuk mendaftar dan mulai menghasilkan uang.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistik -->
+        <div class="stats">
+            <h2>Hasil Nyata yang Telah Dicapai</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">10.000+</div>
+                    <div class="stat-label">Pengguna Aktif</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">Rp 5M+</div>
+                    <div class="stat-label">Penghasilan Dibagikan</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Kepuasan Pengguna</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Dukungan Pelanggan</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CONTACT US</h3>
+                    <p>Telegram: <a href="https://t.me/msdimas33" target="_blank">t.me/msdimas33</a></p>
+                    <p>Email: <a href="mailto:doraemonfreelance.id@gmail.com">doraemonfreelance.id@gmail.com</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>ALAMAT</h3>
+                    <p>Tegal, Jawa Tengah</p>
+                    <p>Indonesia</p>
+                </div>
+                <div class="footer-section">
+                    <h3>INFORMASI</h3>
+                    <p>Layanan sewa WhatsApp terpercaya sejak 2023</p>
+                    <p>Berkomitmen memberikan layanan terbaik</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Sewa WhatsApp. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Form -->
+    <div id="formModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2><i class="fab fa-whatsapp"></i> Form Sewa WhatsApp</h2>
+            <p>Isi data berikut untuk mulai menyewakan WhatsApp Anda:</p>
+            <form id="sewaForm">
+                <div class="form-group">
+                    <label for="nomor">Nomor WhatsApp:</label>
+                    <input type="tel" id="nomor" name="nomor" placeholder="Contoh: 628123456789" required>
+                </div>
+                <div class="form-group">
+                    <label for="username">Username Telegram:</label>
+                    <input type="text" id="username" name="username" placeholder="Contoh: @namauser" required>
+                </div>
+                
+                <div class="loading" id="formLoading">
+                    <div class="loading-spinner"></div>
+                    <p>Mengirim data ke Telegram...</p>
+                </div>
+                
+                <button type="submit" class="btn" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i> Kirim Data ke Bot
+                </button>
+            </form>
+
+            <div class="telegram-direct">
+                <p><strong>Alternatif:</strong> Jika mengalami masalah, langsung hubungi kami di Telegram:</p>
+                <a href="https://t.me/msdimas33" target="_blank" class="btn" style="background: #0088cc; margin-top: 10px;">
+                    <i class="fab fa-telegram"></i> Chat Langsung di Telegram
+                </a>
+            </div>
+
+            <p style="margin-top: 15px; font-size: 0.9rem; color: #777; text-align: center;">
+                Dengan mengisi formulir, Anda menyetujui syarat dan ketentuan ya
